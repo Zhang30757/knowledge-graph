@@ -1,0 +1,137 @@
+﻿[
+  {
+    "graphData": {
+"relationships": [
+        {
+          "from": 0,
+          "to": 3,
+          "type": "关联",
+          "properties": {
+
+          }
+        },
+        {
+          "from": 0,
+          "to": 4,
+          "type": "前置",
+          "properties": {
+
+          }
+        },
+        {
+          "from": null,
+          "to": null,
+          "type": null,
+          "properties": null
+        },
+        {
+          "from": 3,
+          "to": 2,
+          "type": "属于",
+          "properties": {
+
+          }
+        },
+        {
+          "from": 4,
+          "to": 3,
+          "type": "属于",
+          "properties": {
+
+          }
+        },
+        {
+          "from": 5,
+          "to": 6,
+          "type": "关联",
+          "properties": {
+
+          }
+        },
+        {
+          "from": 5,
+          "to": 0,
+          "type": "前置",
+          "properties": {
+
+          }
+        },
+        {
+          "from": 6,
+          "to": 0,
+          "type": "前置",
+          "properties": {
+
+          }
+        },
+        {
+          "from": 6,
+          "to": 5,
+          "type": "关联",
+          "properties": {
+
+          }
+        }
+      ],
+"nodes": [
+        {
+          "id": 0,
+          "properties": {
+"名称": "知识点1.1.2",
+"标签": "考点;难点",
+"节点说明": "",
+"知识点分类": "事实性"
+          },
+          "labels": [
+            "知识点"
+          ]
+        },
+        {
+          "id": 2,
+          "properties": {
+"名称": "分类1"
+          },
+          "labels": [
+            "分类"
+          ]
+        },
+        {
+          "id": 3,
+          "properties": {
+"名称": "分类1.1"
+          },
+          "labels": [
+            "分类"
+          ]
+        },
+        {
+          "id": 4,
+          "properties": {
+"名称": "分类1.1.1"
+          },
+          "labels": [
+            "分类"
+          ]
+        },
+        {
+          "id": 5,
+          "properties": {
+"名称": "知识点1.2"
+          },
+          "labels": [
+            "知识点"
+          ]
+        },
+        {
+          "id": 6,
+          "properties": {
+"名称": "知识点1.3"
+          },
+          "labels": [
+            "知识点"
+          ]
+        }
+      ]
+    }
+  }
+]

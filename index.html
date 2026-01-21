@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教材知识图谱 - 知识图谱示例</title>
+    
+    <!-- 引入样式 -->
+    <link rel="stylesheet" href="style.css">
+    <script src="lib/vis-network.min.js"></script>
+    <link href="lib/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid">
+        <!-- 标题区 -->
+        <header class="header">
+            <h1>📚 示例</h1>
+            <p class="subtitle">知识图谱可视化系统</p>
+        </header>
+
+        <div class="row">
+            <!-- 左侧控制面板 -->
+            <div class="col-md-3 sidebar">
+                <div class="control-card">
+                    <h5>📊 图谱控制</h5>
+                    <div class="form-group">
+                        <label>布局方式：</label>
+                        <select id="layout-select" class="form-control">
+                            <option value="hierarchical">层级布局</option>
+                            <option value="force">力导向布局</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>节点类型：</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" id="show-knowledge" checked> 知识点</label>
+                            <label><input type="checkbox" id="show-category" checked> 分类</label>
+                        </div>
+                    </div>
+                    
+                    <button id="reset-view" class="btn btn-secondary btn-sm">重置视图</button>
+                </div>
+
+                <div class="control-card">
+                    <h5>🔍 搜索</h5>
+                    <input type="text" id="search-input" class="form-control" placeholder="输入知识点名称">
+                    <button id="search-btn" class="btn btn-primary btn-sm mt-2">搜索</button>
+                </div>
+
+                <div class="control-card">
+                    <h5>📝 节点详情</h5>
+                    <div id="node-details">
+                        <p class="text-muted">点击节点查看详情</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 主要可视化区域 -->
+            <div class="col-md-9">
+                <div class="visualization-area">
+                    <div id="knowledge-graph"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 引入数据文件 -->
+    <script src="data.js"></script>
+    <script src="config.js"></script>
+    
+    <!-- 主逻辑 -->
+    <script>
+    // 主应用程序
+    document.addEventListener('DOMContentLoaded', function() {
+    console.log('知识图谱系统启动...');
+    
+    // 获取容器
+    const container = document.getElementById('knowledge-graph');
+    
+    // 创建图谱数据
+    const data = {
+        nodes: new vis.DataSet(knowledgeGraphData.nodes),
+        edges: new vis.DataSet(knowledgeGraphData.edges)
+    };
+    
+    // 合并配置
+    const options = {
+        ...graphOptions,
+        layout: layoutOptions.hierarchical
+    };
+    
+    // 初始化网络
+    const network = new vis.Network(container, data, options);
+    
+    // 节点点击事件
+    network.on('click', function(params) {
+        if (params.nodes.length > 0) {
+        const nodeId = params.nodes[0];
+        const node = knowledgeGraphData.nodes.find(n => n.id === nodeId);
+        showNodeDetails(node);
+        }
+    });
+    
+    // 显示节点详情
+    function showNodeDetails(node) {
+        const detailsDiv = document.getElementById('node-details');
+        let html = `<h6>${node.label}</h6>`;
+        html += `<p><small class="text-muted">类型: ${node.group}</small></p>`;
+        
+        if (node.properties.标签) {
+        const tags = node.properties.标签.split(';');
+        html += '<p>标签: ';
+        tags.forEach(tag => {
+            html += `<span class="badge badge-info mr-1">${tag}</span>`;
+        });
+        html += '</p>';
+        }
+        
+        if (node.properties.知识点分类) {
+        html += `<p>知识点分类: ${node.properties.知识点分类}</p>`;
+        }
+        
+        detailsDiv.innerHTML = html;
+    }
+    
+    // 布局切换
+    document.getElementById('layout-select').addEventListener('change', function(e) {
+        if (e.target.value === 'hierarchical') {
+        network.setOptions({ layout: layoutOptions.hierarchical });
+        } else {
+        network.setOptions({ layout: layoutOptions.force });
+        }
+    });
+    
+    // 节点类型筛选
+    document.getElementById('show-knowledge').addEventListener('change', updateNodeVisibility);
+    document.getElementById('show-category').addEventListener('change', updateNodeVisibility);
+    
+    function updateNodeVisibility() {
+        const showKnowledge = document.getElementById('show-knowledge').checked;
+        const showCategory = document.getElementById('show-category').checked;
+        
+        knowledgeGraphData.nodes.forEach(node => {
+        const visible = (node.group === '知识点' && showKnowledge) || 
+                        (node.group === '分类' && showCategory);
+        data.nodes.update({ id: node.id, hidden: !visible });
+        });
+    }
+    
+    // 搜索功能
+    document.getElementById('search-btn').addEventListener('click', function() {
+        const query = document.getElementById('search-input').value.toLowerCase();
+        const foundNode = knowledgeGraphData.nodes.find(node => 
+        node.label.toLowerCase().includes(query)
+        );
+        
+        if (foundNode) {
+        network.selectNodes([foundNode.id]);
+        network.focus(foundNode.id, { scale: 1.5, animation: true });
+        showNodeDetails(foundNode);
+        } else {
+        alert('未找到相关知识点');
+        }
+    });
+    
+    // 重置视图
+    document.getElementById('reset-view').addEventListener('click', function() {
+        network.fit({ animation: true });
+    });
+    
+    // 初始显示所有节点
+    updateNodeVisibility();
+    });
+    </script>
+</body>
+</html>
